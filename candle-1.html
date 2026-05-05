@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A candle does not fear the dark</title>
+<style>
+    body {
+        background: #111;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        flex-direction: column;
+        color: white;
+        font-family: Arial;
+    }
+
+    .candle {
+        position: relative;
+        width: 60px;
+        height: 150px;
+        background: #fff3b0;
+        border-radius: 10px;
+    }
+
+    .flame {
+        position: absolute;
+        top: -40px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 40px;
+        background: orange;
+        border-radius: 50%;
+        animation: flicker 0.15s infinite;
+        box-shadow: 0 0 20px orange;
+    }
+
+    @keyframes flicker {
+        0% { transform: translateX(-50%) scale(1); opacity: 1; }
+        50% { transform: translateX(-50%) scale(1.2); opacity: 0.8; }
+        100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    }
+
+    button {
+        margin-top: 30px;
+        padding: 10px 20px;
+        border: none;
+        background: orange;
+        color: white;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        background: darkorange;
+    }
+</style>
+</head>
+<body>
+
+<h1>🕯️ A candle does not fear the dark</h1>
+
+<div class="candle">
+    <div class="flame" id="flame"></div>
+</div>
+
+<button onclick="toggleFlame()">Blow Candle</button>
+
+<script>
+    let isOn = true;
+
+    function toggleFlame() {
+        const flame = document.getElementById("flame");
+        if (isOn) {
+            flame.style.display = "none";
+        } else {
+            flame.style.display = "block";
+        }
+        isOn = !isOn;
+    }
+</script>
+
+</body>
+</html>
